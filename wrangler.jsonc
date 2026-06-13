@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "uptimer",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "observability": {
+    "enabled": true
+  },
+  // The worker fires once per minute. Each registered monitor has its own
+  // interval (in minutes) and we decide on every tick which ones are due.
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+  // KV holds the registered monitors (single JSON document under MONITORS_KEY)
+  // plus per-monitor run state. Replace the id after `wrangler kv namespace create`.
+  "kv_namespaces": [
+    {
+      "binding": "UPTIMER_KV",
+      "id": "342b053f10594655974008b8a8a5a949"
+    }
+  ],
+  "vars": {
+    // ADMIN_PASSWORD is set as a secret (wrangler secret put ADMIN_PASSWORD),
+    // not here. This block is left for any non-sensitive config you want to add.
+  }
+}
